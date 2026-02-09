@@ -1,0 +1,28 @@
+repos:
+  # Ruff (linter + import formatter)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.14.8"
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        language_version: python3.13
+
+      - id: ruff-format
+        language_version: python3.13
+
+  # Mypy (static analysis)
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: "v1.9.0"
+    hooks:
+      - id: mypy
+        language_version: python3.13
+        additional_dependencies:
+          - types-requests
+        args: ["--ignore-missing-imports"]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v4.4.0"
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml

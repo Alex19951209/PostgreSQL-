@@ -1,0 +1,46 @@
+image: python:3.12
+
+stages:
+  - lint
+  - test
+  - review
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+.before_setup:
+  before_script:
+    - python --version
+    - pip install uv
+    - uv sync --group dev
+
+lint:
+  stage: lint
+  extends: .before_setup
+  script:
+    - uv run ruff format --check .
+    - uv run ruff check .
+    - uv run mypy app
+
+ai-review:
+  stage: review
+
+  image:
+    name: ghcr.io/konstziv/ai-code-reviewer:1
+    entrypoint: [""]
+
+  script:
+    - ai-review
+
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+  variables:
+    GOOGLE_API_KEY: $GOOGLE_API_KEY
+    GITLAB_TOKEN: $GITLAB_TOKEN
+    GITHUB_TOKEN: $GITLAB_TOKEN
+
+
+  allow_failure: true

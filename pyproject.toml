@@ -1,0 +1,59 @@
+[project]
+name = "task-10-sql"
+version = "0.1.0"
+requires-python = ">=3.13"
+description = """
+The application that inserts/select/updates/deletes data in the database
+using sqlalchemy and flask rest framework.
+"""
+authors = [
+    { name="Oleksii", email="ovcharuk19951209@gmail.com" }
+]
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "alembic>=1.18.3",
+    "faker>=40.1.2",
+    "flask>=3.1.2",
+    "psycopg2-binary>=2.9.11",
+    "psycopg[binary]>=3.3.2",
+    "sqlalchemy>=2.0.45",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.8",
+    "mypy>=1.9.0",
+    "types-requests>=2.31.0",
+    "pre-commit>=3.4.0",
+    "bandit>=1.7.4",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = 3.13
+files = ["app"]
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["app"]
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["sql*"]
